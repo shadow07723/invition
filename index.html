@@ -2,23 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Wedding Invitation · Aarav & Priya</title>
+<title>Wedding Invitation · Jatin & Susmita</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6efdd;--bg2:#ecdfbf;--ink:#3a1020;--gold:#9a6b12;--rose:#a3213f;--card:rgba(255,255,255,.55);--line:rgba(154,107,18,.45);
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061d1c;--bg2:#0c3a37;--ink:#f5ecd7;--gold:#e0bb5f;--rose:#e0657f;--card:rgba(255,255,255,.06);--line:rgba(224,187,95,.4)}}
+:root{--bg:#f6efdd;--bg2:#ecdfbf;--ink:#3a1020;--gold:#9a6b12;--rose:#a3213f;--card:rgba(255,255,255,.55);--line:rgba(154,107,18,.45);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061d1c;--bg2:#0c3a37;--ink:#f5ecd7;--gold:#e0bb5f;--rose:#e0657f;--card:rgba(255,255,255,.06);--line:rgba(224,187,95,.4)}}
 :root[data-theme="dark"]{--bg:#061d1c;--bg2:#0c3a37;--ink:#f5ecd7;--gold:#e0bb5f;--rose:#e0657f;--card:rgba(255,255,255,.06);--line:rgba(224,187,95,.4)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%;overflow:hidden}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%);color:var(--ink);font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:1.2rem;line-height:1.6;overflow-x:hidden}
-canvas#sp{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-section{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 1.4rem;min-height:100svh}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%);color:var(--ink);font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:1.2rem;line-height:1.6;overflow:hidden;height:100%;width:100%;touch-action:pan-y}
+canvas#sp{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* All seven pages use a gentle fade-in/fade-out transition, never slide */
+section{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 1.4rem 5rem;min-height:100svh;height:100%;width:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;opacity:0;visibility:hidden;pointer-events:none;transform:none;transition:opacity 1.5s ease-in-out}
+section.active{opacity:1;visibility:visible;pointer-events:auto;z-index:2;transform:none}
+section.leaving-left,section.leaving-right{opacity:0;transform:none}
+
 .hi{font-family:"Tiro Devanagari Hindi",serif;color:var(--gold);font-size:1.25rem;margin:0 0 .4rem}
 .sm{font-style:italic;font-weight:300;margin:.2rem 0;opacity:.9}
-/* hero ganesh */
 .gz{width:min(66vw,270px);height:auto;margin-top:1.4rem;overflow:visible;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--gold) 55%,transparent))}
 .gz path,.gz circle{fill:none;stroke:var(--gold);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--t,1s) ease-in-out forwards;animation-delay:var(--d,0s)}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -31,28 +34,23 @@ h1.names{font-size:clamp(2.2rem,11vw,3.4rem);margin-top:.5rem}
 .hint{position:absolute;bottom:1.2rem;font-size:.95rem;opacity:.7;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 h2{font-weight:400;font-style:italic;font-size:clamp(1.8rem,7vw,2.6rem);margin:.2rem 0 1rem}
-/* countdown */
-.cd{display:flex;gap:.7rem;justify-content:center;margin-top:1.2rem}
+
+/* Countdown */
+.cd{display:flex;gap:.7rem;justify-content:center;margin-top:1.2rem;flex-wrap:wrap}
 .cd div{min-width:4.2rem;padding:.8rem .4rem;border:1px solid var(--line);border-radius:50% 50% 8px 8px/38% 38% 8px 8px;background:var(--card);backdrop-filter:blur(6px)}
 .cd b{display:block;font-size:2rem;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
 .cd small{font-size:.85rem;opacity:.8}
-/* timeline */
-.tl{position:relative;width:min(100%,520px);padding-left:2.2rem;text-align:left}
-.tl::before,.tl i{content:"";position:absolute;left:.55rem;top:0;width:2px;border-radius:2px}
-.tl::before{height:100%;background:var(--line)}
-.tl i{background:linear-gradient(var(--gold),var(--rose));height:var(--p,0%);box-shadow:0 0 12px var(--gold);transition:height .15s}
-.ev{position:relative;margin:0 0 1.6rem;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:18px 4px 18px 4px;background:var(--card);backdrop-filter:blur(6px)}
-.ev::before{content:"";position:absolute;left:-1.95rem;top:1.5rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--bg);border:2px solid var(--gold);transition:.3s}
-.ev.on::before{background:var(--gold);box-shadow:0 0 14px var(--gold)}
-.ev h3{margin:0;font-size:1.7rem;font-weight:600;color:var(--gold)}
-.ev p{margin:.1rem 0}
-.ev .dt{font-size:1.15rem}
-.ev .vn{font-style:italic;opacity:.85;font-size:1.05rem}
-.ev.main{border-color:var(--rose)}
-.ev.main h3{color:var(--rose)}
+
+/* Video pages */
+.video-page{gap:1rem}
+.video-title{color:var(--gold);font-size:clamp(1.8rem,7vw,2.5rem);font-style:italic;margin:0}
+.video-box{width:min(100%,480px);height:min(68vh,650px);border:1px solid var(--line);border-radius:22px 4px 22px 4px;overflow:hidden;background:#000;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.video-box video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.video-subtitle{font-style:italic;opacity:.8;font-size:1.1rem;margin:.2rem 0}
+
+/* Venue */
 .btn{display:inline-block;margin-top:1.2rem;padding:.9rem 2rem;border-radius:999px;border:1px solid var(--gold);background:linear-gradient(135deg,var(--gold),var(--rose));color:#fff;font:600 1.15rem "Cormorant Garamond",Georgia,serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 28px -8px var(--rose);transition:transform .2s}
 .btn:hover,.btn:focus-visible{transform:scale(1.05);outline:2px solid var(--ink);outline-offset:3px}
-.btn.alt{background:transparent;color:var(--ink);box-shadow:none;margin-left:.4rem}
 .ty{font-size:clamp(2.4rem,11vw,3.8rem);font-style:italic;font-weight:300;margin:.5rem 0}
 .map{display:block;width:min(100%,460px);margin:0 0 1.6rem;border:1px solid var(--line);border-radius:22px 4px 22px 4px;overflow:hidden;background:var(--card);color:inherit;text-decoration:none;text-align:left}
 .map svg{display:block;width:100%;height:auto}
@@ -60,35 +58,92 @@ h2{font-weight:400;font-style:italic;font-size:clamp(1.8rem,7vw,2.6rem);margin:.
 .pulse{fill:none;stroke:var(--rose);stroke-width:2;transform-origin:230px 104px;animation:pl 2s ease-out infinite}
 @keyframes pl{from{transform:scale(1);opacity:.9}to{transform:scale(4.5);opacity:0}}
 .mc{padding:.8rem 1.1rem 1rem}.mc b{display:block;font-size:1.3rem;color:var(--gold)}.mc span{opacity:.85;font-size:1.05rem}
-.btns{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
-.btns .btn{margin:1.2rem 0 0}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gz path,.gz circle{stroke-dashoffset:0}.pop{opacity:1;transform:none}}
+
+/* Welcome screen: slideshow and decorative animations wait until Play is tapped. */
+body:not(.started) .gz path,body:not(.started) .gz circle,body:not(.started) .pop{animation-play-state:paused!important}
+#musicGate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at center,rgba(99,35,52,.92),rgba(13,8,18,.98));backdrop-filter:blur(12px);opacity:1;visibility:visible;transition:opacity .9s ease,visibility .9s ease}
+#musicGate.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.music-card{position:relative;isolation:isolate;width:min(90vw,410px);padding:2.6rem 1.5rem;border:1px solid rgba(224,187,95,.85);border-radius:28px 6px 28px 6px;background:linear-gradient(145deg,rgba(255,250,237,.97),rgba(239,221,190,.96));color:#3a1020;text-align:center;box-shadow:0 18px 70px rgba(0,0,0,.4),0 0 35px rgba(224,187,95,.18);overflow:hidden}
+.music-card:before,.music-card:after{content:"✦";position:absolute;color:#b18431;font-size:2rem;opacity:.6;animation:welcomeSparkle 3s ease-in-out infinite}
+.music-card:before{top:13px;left:22px}.music-card:after{right:22px;bottom:13px;animation-delay:1.4s}
+@keyframes welcomeSparkle{50%{transform:rotate(45deg) scale(1.45);opacity:1}}
+.welcome-kicker{font-family:"Tiro Devanagari Hindi",serif;color:#9a6b12;font-size:1.2rem;margin:0 0 .5rem}
+.music-card h2{margin:.3rem 0 .5rem;color:#8d263e;font-size:clamp(2rem,8vw,2.7rem)}
+.music-card p{margin:.3rem 0 1.3rem;font-size:1.08rem}
+#enterBtn{width:82px;height:82px;border:2px solid #fff;border-radius:50%;background:linear-gradient(135deg,#b18431,#a3213f);color:white;font-size:2rem;cursor:pointer;box-shadow:0 0 0 9px rgba(161,33,63,.10),0 10px 30px rgba(110,25,48,.28);transition:transform .2s,box-shadow .2s}
+#enterBtn:active{transform:scale(.93)}
+#musicError{min-height:1.4em;margin-top:1rem!important;color:#8d263e;font-size:.9rem!important}
+
+/* Seven page indicators */
+#pagination{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid var(--line);border-radius:30px;background:var(--card);backdrop-filter:blur(6px)}
+.dot{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:var(--line);cursor:pointer;transition:all .25s}
+.dot.active{width:22px;border-radius:8px;background:var(--gold)}
+@media(max-height:650px){section{padding-top:2rem;padding-bottom:4rem}.gz{width:min(48vw,190px);margin-top:.5rem}.video-box{height:58vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gz path,.gz circle{stroke-dashoffset:0}.pop{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <canvas id="sp" aria-hidden="true"></canvas>
 
-<section id="top">
+<!-- Background song: loops continuously across all seven pages -->
+<audio id="bgMusic" src="music/background.mp3" loop preload="auto"></audio>
+<div id="musicGate" aria-label="Open wedding invitation">
+  <div class="music-card">
+    <p class="welcome-kicker">॥ श्री गणेशाय नमः ॥</p>
+    <h2>You're Invited ❤️</h2>
+    <p>Tap the play button to open the wedding invitation </p>
+    <button id="enterBtn" type="button" aria-label="Play music and open invitation">▶</button>
+    <p id="musicError" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- PAGE 1: GANESH JI + NAMES -->
+<section id="top" class="active">
   <p class="hi">॥ श्री गणेशाय नमः ॥</p>
   <svg class="gz" id="gz" viewBox="0 0 743 839" aria-hidden="true"></svg>
   <h1 class="names pop" id="nm"></h1>
   <p class="sm sd pop" id="sd" style="animation-delay:2.9s"></p>
-  <p class="hint">Scroll down</p>
+  <p class="hint">Swipe to continue ↓</p>
 </section>
 
-<section>
+<!-- PAGE 2: INVITATION + COUNTDOWN -->
+<section id="countdownPage">
   <p class="sm" id="fam"></p>
   <h2>request the joy of your presence</h2>
   <p class="sm">as two hearts become one family.<br>Your blessings will make our day complete.</p>
   <div class="cd" id="cd" role="timer" aria-label="Countdown to the wedding"></div>
 </section>
 
-<section>
-  <h2>Celebrations</h2>
-  <div class="tl" id="tl"><i></i></div>
+<!-- PAGE 3: VIDEO 1 -->
+<section id="videoPage1" class="video-page">
+  <h2 class="video-title">Beautiful Memories</h2>
+  <div class="video-box"><video id="video1" autoplay muted playsinline preload="auto"><source src="videos/1000032489.mp4" type="video/mp4"></video></div>
+  <p class="video-subtitle">A beautiful beginning ❤️</p>
 </section>
 
-<section>
+<!-- PAGE 4: VIDEO 2 -->
+<section id="videoPage2" class="video-page">
+  <h2 class="video-title">Together Forever</h2>
+  <div class="video-box"><video id="video2" autoplay muted playsinline preload="auto"><source src="videos/1000032492.mp4" type="video/mp4"></video></div>
+  <p class="video-subtitle">Two hearts, one journey ❤️</p>
+</section>
+
+<!-- PAGE 5: VIDEO 3 -->
+<section id="videoPage3" class="video-page">
+  <h2 class="video-title">Special Moments</h2>
+  <div class="video-box"><video id="video3" autoplay muted playsinline preload="auto"><source src="videos/1000032495.mp4" type="video/mp4"></video></div>
+  <p class="video-subtitle">Made for each other ❤️</p>
+</section>
+
+<!-- PAGE 6: VIDEO 4 -->
+<section id="videoPage4" class="video-page">
+  <h2 class="video-title">Wedding Celebration</h2>
+  <div class="video-box"><video id="video4" autoplay muted playsinline preload="auto"><source src="videos/1000032496.mp4" type="video/mp4"></video></div>
+  <p class="video-subtitle">A new chapter begins ❤️</p>
+</section>
+
+<!-- PAGE 7: VENUE + MAP -->
+<section id="mapPage">
   <h2>Find us</h2>
   <a class="map" id="map" href="#" target="_blank" rel="noopener" aria-label="Open the venue in Google Maps">
     <svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" class="mb"/><path class="mr" d="M-10 175 C80 135 140 195 230 155 S360 125 420 145"/><g class="ms"><path d="M0 60H400M0 112H400M60 0V220M170 0V220M300 0V220M0 195L400 35"/></g><rect class="mp" x="190" y="18" width="84" height="56" rx="10"/><circle class="pulse" cx="230" cy="104" r="8"/><path class="pn" d="M230 106C214 88 210 76 220 66C228 58 240 58 246 66C254 76 246 88 230 106Z"/><circle cx="230" cy="80" r="5" class="mb"/></svg>
@@ -96,10 +151,20 @@ h2{font-weight:400;font-style:italic;font-size:clamp(1.8rem,7vw,2.6rem);margin:.
   </a>
   <h2>Everyone, please do come</h2>
   <p class="sm">We will be waiting for you all.</p>
-  <div class="btns"><a class="btn" id="dir" href="#" target="_blank" rel="noopener">Get directions</a></div>
+  <div><a class="btn" id="dir" href="#" target="_blank" rel="noopener">Get directions</a></div>
   <p class="ty" id="ty"></p>
   <p class="sm" id="from"></p>
 </section>
+
+<div id="pagination" aria-label="Choose invitation page">
+  <button class="dot active" type="button" aria-label="Page 1"></button>
+  <button class="dot" type="button" aria-label="Page 2"></button>
+  <button class="dot" type="button" aria-label="Page 3"></button>
+  <button class="dot" type="button" aria-label="Page 4"></button>
+  <button class="dot" type="button" aria-label="Page 5"></button>
+  <button class="dot" type="button" aria-label="Page 6"></button>
+  <button class="dot" type="button" aria-label="Page 7"></button>
+</div>
 
 <script>
 /* ===== EDIT YOUR DETAILS HERE ===== */
@@ -108,16 +173,18 @@ var C={
   family:"The Ray and Sarkar families",
   venue:{name:"New kaimp, Usrar",address:"Usrar, Madhya Pradesh 485447",q:"PGXV+PJW New Medhkani, Usrar, Madhya Pradesh 485447",link:"https://maps.app.goo.gl/R11E3BxVTFt6JMFx6"},
   events:[
-    {n:"Mehendi", d:"2027-02-11T20:00", v:"At Residence, Usrar,Satna(M.P.)"},
-    {n:"Haldi", d:"2027-02-12T11:00", v:"At Residence, Usrar,Satna(M.P.)"},
-    {n:"Wedding", d:"2027-02-12T22:00", v:"At Residence, Usrar,Satna(M.P.)", main:true, note:"Baraat Welcome at 9:00 PM"},
-    {n:"Reception", d:"2027-02-14T10:00", v:"At the Sarkar Residence, New Medhkani,Satna(M.P.)"}
+    {n:"Mehendi",d:"2027-02-11T20:00",v:"At Residence, Usrar,Satna(M.P.)"},
+    {n:"Haldi",d:"2027-02-12T11:00",v:"At Residence, Usrar,Satna(M.P.)"},
+    {n:"Wedding",d:"2027-02-12T22:00",v:"At Residence, Usrar,Satna(M.P.)",main:true,note:"Baraat Welcome at 9:00 PM"},
+    {n:"Reception",d:"2027-02-14T10:00",v:"At the Sarkar Residence, New Medhkani,Satna(M.P.)"}
   ]
 };
 /* =================================== */
+
 var $=function(i){return document.getElementById(i)};
 var main=C.events.filter(function(e){return e.main})[0]||C.events[0];
 var mt=new Date(main.d);
+
 document.title="Wedding Invitation · "+C.groom+" & "+C.bride;
 $("nm").innerHTML=C.bride+"<span>&amp;</span>"+C.groom;
 $("sd").textContent=mt.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
@@ -125,7 +192,7 @@ $("fam").textContent=C.family;
 $("ty").textContent="With love and gratitude";
 $("from").textContent=C.bride+" & "+C.groom;
 
-/* Ganesh ji line sketch, drawn stroke by stroke */
+/* Ganesh ji line sketch */
 (function(){
   var P=[
     ["M372 55 C360 72 352 82 356 92 C340 96 330 104 336 114 C350 122 362 120 372 112 C382 120 394 122 408 114 C414 104 404 96 388 92 C392 82 384 72 372 55Z",.2],
@@ -151,49 +218,171 @@ $("from").textContent=C.bride+" & "+C.groom;
     ["M330 684 C290 674 262 690 262 712 C290 722 320 712 338 694 M414 684 C454 674 482 690 482 712 C454 722 424 712 406 694",.3],
     ["M372 735 C340 745 330 765 340 785 C350 800 362 806 372 826 C382 806 394 800 404 785 C414 765 404 745 372 735Z",.4]
   ],h="",t=.2;
-  P.forEach(function(q){
-    h+='<path pathLength="1" d="'+q[0]+'" style="--d:'+t.toFixed(2)+'s;--t:'+q[1]+'s"/>';
-    t+=q[1]*.1;
-  });
+  P.forEach(function(q){h+='<path pathLength="1" d="'+q[0]+'" style="--d:'+t.toFixed(2)+'s;--t:'+q[1]+'s"/>';t+=q[1]*.1});
   $("gz").innerHTML=h;
 })();
 
-/* countdown */
+/* Start the complete invitation only after the visitor taps Play.
+   This tap also grants the browser permission to play the background song. */
+var weddingStarted=false;
+(function(){
+  var music=$("bgMusic"),gate=$("musicGate"),button=$("enterBtn"),error=$("musicError");
+  music.volume=0.85;
+  button.addEventListener("click",function(){
+    button.disabled=true;
+    error.textContent="Starting your invitation…";
+    var playPromise=music.play();
+    if(playPromise&&playPromise.then){
+      playPromise.then(function(){
+        weddingStarted=true;
+        document.body.classList.add("started");
+        gate.classList.add("hidden");
+        window.dispatchEvent(new Event("weddingstart"));
+        window.setTimeout(function(){gate.style.display="none"},950);
+      }).catch(function(){
+        button.disabled=false;
+        error.textContent="Music file not found. Check music/background.mp3";
+      });
+    }else{
+      weddingStarted=true;
+      document.body.classList.add("started");
+      gate.classList.add("hidden");
+      window.dispatchEvent(new Event("weddingstart"));
+      window.setTimeout(function(){gate.style.display="none"},950);
+    }
+  });
+})();
+
+/* Countdown */
 (function(){
   var el=$("cd");
-  function t(){
+  function tick(){
     var ms=mt-new Date();
     if(ms<=0){el.innerHTML="<p class='sm'>The celebrations have begun.</p>";return}
     var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
     el.innerHTML=[[d,"days"],[h,"hours"],[m,"mins"],[s,"secs"]].map(function(x){return "<div><b>"+x[0]+"</b><small>"+x[1]+"</small></div>"}).join("");
   }
-  t();setInterval(t,1000);
+  tick();setInterval(tick,1000);
 })();
 
-/* timeline */
-(function(){
-  var tl=$("tl"),h="";
-  C.events.forEach(function(e){
-    var d=new Date(e.d);
-    h+='<div class="ev'+(e.main?' main':'')+'"><h3>'+e.n+'</h3><p class="dt">'+d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})+', '+d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true}).toUpperCase()+'</p><p class="vn">'+e.v+'</p>'+(e.note?'<p class="vn">'+e.note+'</p>':'')+'</div>';
-  });
-  tl.insertAdjacentHTML("beforeend",h);
-  var evs=[].slice.call(tl.querySelectorAll(".ev"));
-  function upd(){
-    var r=tl.getBoundingClientRect(),mid=innerHeight*.6;
-    var p=Math.max(0,Math.min(1,(mid-r.top)/r.height));
-    tl.style.setProperty("--p",(p*100)+"%");
-    evs.forEach(function(e){e.classList.toggle("on",e.getBoundingClientRect().top<mid)});
-  }
-  addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
-})();
-
-/* map + directions */
-$("vn").textContent=C.venue.name;$("va").textContent=C.venue.address;
+/* Venue and Google Maps */
+$("vn").textContent=C.venue.name;
+$("va").textContent=C.venue.address;
 $("map").href=C.venue.link||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(C.venue.q);
 $("dir").href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(C.venue.q);
 
-/* red heart bubbles that pop at the top */
+/* Seven-page fade navigation */
+(function(){
+  var pages=[$("top"),$("countdownPage"),$("videoPage1"),$("videoPage2"),$("videoPage3"),$("videoPage4"),$("mapPage")];
+  var dots=[].slice.call(document.querySelectorAll("#pagination .dot"));
+  var videos=[$("video1"),$("video2"),$("video3"),$("video4")];
+  var current=0,timer=null,startX=0,startY=0,animating=false;
+  var FADE_MS=1500;
+
+  function updateVideos(){
+    videos.forEach(function(video){
+      if(!video)return;
+      var page=video.closest("section");
+      if(weddingStarted&&page.classList.contains("active")){
+        video.currentTime=0;
+        var p=video.play();
+        if(p&&p.catch)p.catch(function(){});
+      }else{
+        video.pause();
+        video.currentTime=0;
+      }
+    });
+  }
+
+  function showPage(index){
+    if(animating)return;
+    index=(index+pages.length)%pages.length;
+    if(index===current)return;
+    animating=true;
+    var old=current;
+    var nextPage=index;
+
+    /* Make the incoming page visible before fading its opacity in */
+    pages[nextPage].style.visibility="visible";
+    pages[nextPage].classList.add("active");
+
+    /* Fade the previous page out; no horizontal movement */
+    pages[old].classList.remove("active");
+
+    current=nextPage;
+    dots.forEach(function(dot,i){dot.classList.toggle("active",i===current)});
+    updateVideos();
+
+    if(current===0){
+      replayGaneshAnimation();
+    }
+
+    window.setTimeout(function(){
+      pages[old].style.visibility="hidden";
+      animating=false;
+    },FADE_MS);
+  }
+
+  /* Replay the complete Ganesh Ji drawing every time Page 1 becomes active. */
+  function replayGaneshAnimation(){
+    var svg=$("gz"),name=$("nm"),date=$("sd");
+    var strokes=svg.querySelectorAll("path,circle");
+
+    strokes.forEach(function(el){
+      el.style.animation="none";
+      el.style.strokeDashoffset="1";
+    });
+    [name,date].forEach(function(el){el.style.animation="none"});
+
+    /* Force the browser to apply the reset before restoring CSS animations. */
+    void svg.getBoundingClientRect();
+
+    strokes.forEach(function(el){el.style.animation=""});
+    name.style.animation="";
+    date.style.animation="";
+  }
+
+  function next(){showPage(current+1)}
+  function previous(){showPage(current-1)}
+
+  function resetAuto(){
+    clearTimeout(timer);
+    if(!weddingStarted)return;
+    var delay=(current>=2&&current<=5)?10000:5000;
+    timer=setTimeout(function(){next();resetAuto()},delay);
+  }
+
+  dots.forEach(function(dot,index){
+    dot.addEventListener("click",function(){showPage(index);resetAuto()});
+  });
+
+  document.addEventListener("touchstart",function(e){
+    if(!e.touches||e.touches.length!==1)return;
+    startX=e.touches[0].clientX;startY=e.touches[0].clientY;
+  },{passive:true});
+
+  document.addEventListener("touchend",function(e){
+    if(!e.changedTouches||!e.changedTouches.length)return;
+    var dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2){
+      if(dx<0)next();else previous();
+      resetAuto();
+    }
+  },{passive:true});
+
+  document.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"){next();resetAuto()}
+    if(e.key==="ArrowLeft"){previous();resetAuto()}
+  });
+
+  updateVideos();
+  window.addEventListener("weddingstart",function(){
+    updateVideos();
+    resetAuto();
+  });
+})();
+
+/* Floating heart bubbles */
 (function(){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   var c=$("sp"),x=c.getContext("2d"),H=[],B=[],W,V,i;
@@ -201,28 +390,23 @@ $("dir").href="https://www.google.com/maps/dir/?api=1&destination="+encodeURICom
   function mk(init){return{x:Math.random()*W,y:init?Math.random()*V:V+20,s:Math.random()*9+6,v:Math.random()*.6+.35,a:Math.random()*6.28,py:Math.random()*90+25,al:Math.random()*.3+.45}}
   for(i=0;i<22;i++)H.push(mk(true));
   function hp(s){x.beginPath();x.moveTo(0,s*.9);x.bezierCurveTo(-s*1.1,s*.1,-s*.8,-s*.8,0,-s*.3);x.bezierCurveTo(s*.8,-s*.8,s*1.1,s*.1,0,s*.9);x.closePath()}
-  function boom(h){
-    for(var k=0;k<9;k++){var an=k/9*6.28,sp=1.2+Math.random()*1.2;B.push({x:h.x,y:h.y,dx:Math.cos(an)*sp,dy:Math.sin(an)*sp,s:h.s*.3,l:1})}
-    B.push({x:h.x,y:h.y,r:h.s,ring:1,l:1});
-  }
+  function boom(h){for(var k=0;k<9;k++){var an=k/9*6.28,sp=1.2+Math.random()*1.2;B.push({x:h.x,y:h.y,dx:Math.cos(an)*sp,dy:Math.sin(an)*sp,s:h.s*.3,l:1})}B.push({x:h.x,y:h.y,r:h.s,ring:1,l:1})}
   function f(){
     x.clearRect(0,0,W,V);
     H.forEach(function(h,j){
       h.y-=h.v;h.a+=.025;var px=h.x+Math.sin(h.a)*10;
       if(h.y<h.py){boom({x:px,y:h.y,s:h.s});H[j]=mk(false);return}
-      x.save();x.translate(px,h.y);x.globalAlpha=h.al;x.fillStyle="#e11d48";hp(h.s);x.fill();
-      x.lineWidth=1;x.strokeStyle="rgba(255,255,255,.6)";x.stroke();
-      x.globalAlpha=.75;x.fillStyle="#fff";x.beginPath();x.ellipse(-h.s*.42,-h.s*.12,h.s*.17,h.s*.09,-.6,0,6.28);x.fill();x.restore();
+      x.save();x.translate(px,h.y);x.globalAlpha=h.al;x.fillStyle="#e11d48";hp(h.s);x.fill();x.lineWidth=1;x.strokeStyle="rgba(255,255,255,.6)";x.stroke();x.globalAlpha=.75;x.fillStyle="#fff";x.beginPath();x.ellipse(-h.s*.42,-h.s*.12,h.s*.17,h.s*.09,-.6,0,6.28);x.fill();x.restore();
     });
     B=B.filter(function(b){
-      b.l-=.035;if(b.l<=0)return false;
-      x.save();x.globalAlpha=b.l;
+      b.l-=.035;if(b.l<=0)return false;x.save();x.globalAlpha=b.l;
       if(b.ring){x.strokeStyle="#e11d48";x.lineWidth=1.5;x.beginPath();x.arc(b.x,b.y,b.r*(1+(1-b.l)*2.4),0,6.28);x.stroke()}
       else{b.x+=b.dx;b.y+=b.dy;x.translate(b.x,b.y);x.fillStyle="#e11d48";hp(b.s*b.l);x.fill()}
       x.restore();return true;
     });
     requestAnimationFrame(f);
-  }f();
+  }
+  f();
 })();
 </script>
 </body>
